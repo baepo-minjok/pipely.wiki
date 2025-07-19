@@ -109,31 +109,7 @@
 - **로그 메시지**:  
   - `log.info("Order {} created for user {}", orderId, userId);`
 
-### 11. 예외 처리
-- **전역 예외 핸들러**: `@ControllerAdvice` + `@ExceptionHandler`
-- **에러 코드 관리**:
-  - `enum ErrorCode {  VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "V1", "Validation Failed"); }`
-- **API 에러 응답 포맷**:
-  ```json
-  {
-  "success": false,
-  "data": null,
-  "error": {
-    "timestamp": "2025-06-19T12:34:56.789Z",
-    "status": 400,
-    "code": "V1",
-    "message": "Validation Failed",
-    "path": "/api/test/custom-error"
-    }
-  }
-  ```
-- **Validation**:
-  - `@Valid` + JSR-303 (`@NotNull`, `@Size` 등)
-  - `MethodArgumentNotValidException` 처리 규칙
-- **CustomException 설계**:
-  - 공통 슈퍼클래스(`BusinessException extends RuntimeException`)
-
-### 12. 설정 파일 (application.yml)
+### 11. 설정 파일 (application.yml)
 - **파일 포맷**: YAML
   - **들여쓰기**: 2칸
 - **프로파일 분리**:
@@ -153,45 +129,43 @@
       com.mycompany.projectname: DEBUG
   ```
 
-### 13. 보안 (Spring Security)
+### 12. 보안 (Spring Security)
 - **인증/인가 방식**:
   - JWT 기반 인증
   - Spring Security 설정 문서화
 - **암호화**: `BCryptPasswordEncoder`
-- **CORS**: 프론트 도메인 허용 정책
-- **시크릿 관리**: 환경변수 또는 Vault
+- **시크릿 관리**: 환경변수
 
-### 14. 테스트
+### 13. 테스트
 - **단위 테스트**: JUnit 5, Mockito
   - 메서드명 패턴: `given_when_then`
 - **통합 테스트**: SpringBootTest, Testcontainers MariaDB
-- **API 테스트**: MockMvc 또는 RestAssured
-- **CI 연동**: PR 시 자동 실행, 커버리지 리포트
-- **테스트 데이터 관리**: 팩토리 메서드, Builder 패턴 활용
+- **API 테스트**: MockMvc
+- **CI 연동**: PR 시 자동 실행
 
-### 15. 로깅/모니터링/추적
+### 14. 로깅/모니터링/추적
 - **로깅 포맷**: JSON 로그 설정 (Logback)
 - **Metrics**: Spring Boot Actuator + Prometheus
 - **추적**: Grafana
 
-### 16. CI/CD 및 배포
+### 15. CI/CD 및 배포
 - **CI 도구**:
   - Jenkinsfile
-  - 주요 단계: 빌드 → 테스트 → 린트/포맷 검사 → Docker 이미지 빌드 → Docker hub에 등록 → Kubernetes 배포
+  - 주요 단계: 빌드 → 테스트 → Docker 이미지 빌드 → Docker hub에 등록 → Kubernetes 배포
 - **배포 환경**:
-  - Kubernetes 배포, Helm Chart 관리 여부
-- **롤백 전략**: Front → Canary/Back → Blue-Green 배포
-- **버전 관리**: Git, 태그로 관리
-- **Dockerfile**: 멀티스테이지 빌드, 경량화 이미지
+  - Kubernetes 배포, Helm Chart 관리
+- **배포 전략**: Front → Canary/Back → Blue-Green 배포
+- **버전 관리**: Git
 
-### 17. 문서화
+### 16. 문서화
 - **API 문서**: springdoc-openapi 설정, URL(`/swagger-ui.html`)
-- **Javadoc**: 공개 API나 복잡 로직 주석
 - **README**:
   - 프로젝트 개요
+  - 스택
   - 빌드/실행/테스트 방법
   - 환경변수 목록 및 예시
-- **아키텍처**: ERD, 시퀀스 다이어그램, 시스템 흐름도
+  - 산출물
+- **아키텍처**: ERD, System Architecture
 
 ---
 
@@ -200,7 +174,7 @@
 ### 1. 프레임워크 / 언어 / 런타임
 - **프레임워크**: Vue 3.x
 - **언어**: JavaScript
-- **Node.js 버전**: LTS (예: v18.x) 
+- **Node.js 버전**: LTS v18.x
 - **패키지 매니저**: npm
 
 ### 2. 프로젝트 초기화 도구
@@ -301,8 +275,7 @@
   ```
 
 ### 8. 테스트
-- **Unit Test**: Jest + Vue Test Utils, 파일명 `ComponentName.spec.js`, 커버리지 80% 목표
-- **E2E Test**: Cypress, 테스트 환경 URL 문서화
+- **Unit Test**: Jest + Vue Test Utils, 파일명 `ComponentName.spec.js`
 - **CI 연동**: PR 시 자동 실행
 
 ### 9. 빌드/배포
@@ -332,7 +305,7 @@
   - `main`: 안정된 릴리즈 코드만 머지
   - `develop`: 개발 중인 코드 통합 브랜치
 - **기능 브랜치**:
-  - `feature/123-설명`, `bugfix/456-설명`, `hotfix/789-설명`
+  - `feat/123-설명`, `fix/456-설명`, `docs/789-설명`
 
 ### 3. 커밋 메시지 컨벤션
 - **Conventional Commits**: feat, fix, docs, style, refactor, perf, test, chore
@@ -347,13 +320,13 @@
 
 ### 4. PR 템플릿
 - `.github/PULL_REQUEST_TEMPLATE.md`
-- 내용: 변경 요약, 배경, 테스트 방법, 관련 이슈 등
+- 내용: 변경 요약, 관련 이슈 등
 
 ### 5. 이슈 템플릿
 - `.github/ISSUE_TEMPLATE/bug_report.md`, `feature_request.md`
 
 ### 6. 프로젝트 보드
-- 칼럼: 📝 Todo, 🚧 In Progress, ✅ Done
+- 칼럼:  Todo,  In Progress,  Done
 
 ### 7. CI/CD 개요
 - **백엔드**: Checkout → JDK 설치 → `./gradlew` → Docker 빌드 → 푸시 → 배포
@@ -367,6 +340,6 @@
 - **마이그레이션**: 배포 시 DB 마이그레이션 실행 정책
 
 ### 9. 협업 도구 연동
-- PR/배포 상태 알림: Slack/Teams
+- PR/배포 상태 알림: Discord
 - Issue 트래킹: GitHub Issues
 - 문서 호스팅: Wiki
